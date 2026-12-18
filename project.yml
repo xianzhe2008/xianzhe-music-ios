@@ -1,0 +1,57 @@
+name: XianzheMusic
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGNING_ALLOWED: NO
+    CODE_SIGNING_REQUIRED: NO
+targets:
+  XianzheMusic:
+    type: application
+    platform: iOS
+    sources:
+      - path: XianzheMusic
+    info:
+      path: XianzheMusic/Info.plist
+      properties:
+        CFBundleDisplayName: 贤哲音乐
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UIBackgroundModes:
+          - audio
+        NSPhotoLibraryAddUsageDescription: 需要把赞赏码保存到你的相册，方便用微信扫码。
+        NSLocalNetworkUsageDescription: 需要访问局域网，才能开启 Wi-Fi 传歌让同一 Wi-Fi 下的电脑上传音乐。
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: 音频文件
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.audio
+              - public.mp3
+              - com.apple.m4a-audio
+              - org.xiph.flac
+              - com.microsoft.waveform-audio
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.xianzhemusic
+        PRODUCT_NAME: XianzheMusic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  XianzheMusic:
+    build:
+      targets:
+        XianzheMusic: all
+    run:
+      config: Debug
+    archive:
+      config: Release
